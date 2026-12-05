@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post" class="card p-6 max-w-md mx-auto grid gap-3">
+ <input type="hidden" name="_csrf" value="{{ csrf }}">
+ <h1 class="text-xl font-extrabold">Masuk ke FindIt</h1>
+ <div><label>Email</label><input type="email" name="email" value="{{ request.form.get('email', '') }}" class="inp"></div>
+ <div><label>Kata sandi</label><input type="password" name="password" class="inp"></div>
+ <button class="btn">Masuk</button>
+ <p class="text-sm text-slate-500">Belum punya akun? <a href="{{ url_for('register_page') }}" class="underline">Daftar</a></p>
+</form>
+{% endblock %}

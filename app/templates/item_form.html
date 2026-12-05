@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-extrabold mb-4">{{ 'Lapor barang hilang' if type_ == 'lost' else 'Lapor barang temuan' }}</h1>
+<form method="post" enctype="multipart/form-data" class="card p-5 max-w-2xl grid gap-4">
+ <input type="hidden" name="_csrf" value="{{ csrf }}">
+ <div><label>Nama barang</label><input name="name" value="{{ f.get('name', '') }}" class="inp" placeholder="Contoh: Dompet kulit coklat"></div>
+ <div class="grid grid-cols-2 gap-3">
+  <div><label>Kategori</label><select name="category" class="inp">{% for c in CATS %}<option {{ 'selected' if f.get('category') == c }}>{{ c }}</option>{% endfor %}</select></div>
+  <div><label>{{ 'Lokasi terakhir' if type_ == 'lost' else 'Lokasi ditemukan' }}</label><select name="location" class="inp">{% for c in LOCS %}<option {{ 'selected' if f.get('location') == c }}>{{ c }}</option>{% endfor %}</select></div>
+ </div>
+ <div><label>Tanggal</label><input type="date" name="lost_date" value="{{ f.get('lost_date', today) }}" class="inp"></div>
+ <div><label>Deskripsi</label><textarea name="description" rows="3" class="inp" placeholder="Warna, merek, kondisi">{{ f.get('description', '') }}</textarea></div>
+ <div><label>Ciri khusus</label><input name="extra" value="{{ f.get('extra', '') }}" class="inp" placeholder="Goresan, stiker, isi dompet"></div>
+ <div><label>Foto {{ '(opsional)' if type_ == 'lost' }}</label><input type="file" name="photo" accept="image/*" class="inp"></div>
+ <button class="btn">Kirim laporan</button>
+</form>
+{% endblock %}

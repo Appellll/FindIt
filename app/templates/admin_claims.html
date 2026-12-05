@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-extrabold mb-4">Kelola klaim</h1>
+{% for c in claims %}
+<div class="card p-4 mb-3">
+ <div class="flex justify-between flex-wrap gap-2"><div><b>{{ c.item.name }}</b> <span class="text-sm text-slate-500">oleh {{ c.user.name }}</span></div><span class="badge b-{{ c.status }}">{{ c.status }}</span></div>
+ <p class="text-sm mt-2"><span class="text-slate-500">Bukti dari pengklaim:</span> {{ c.info }}</p>
+ {% if c.status == 'pending' %}
+  <form method="post" action="{{ url_for('decide', claim_id=c.id) }}" class="mt-3 flex flex-wrap gap-2">
+   <input type="hidden" name="_csrf" value="{{ csrf }}">
+   <input name="reason" class="inp" style="max-width:320px" placeholder="Alasan keputusan" required>
+   <button name="status" value="approved" class="btn ok">Setujui</button><button name="status" value="rejected" class="btn bad">Tolak</button>
+  </form>
+ {% else %}<p class="text-sm text-slate-500 mt-2">Alasan: {{ c.reason }}</p>{% endif %}
+</div>
+{% else %}<div class="card p-6 text-slate-500">Belum ada klaim masuk.</div>{% endfor %}
+{% endblock %}

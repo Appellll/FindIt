@@ -1,0 +1,11 @@
+{% macro card(i) %}
+<a href="{{ url_for('item_show', item_id=i.id) }}" class="card block overflow-hidden">
+ <div class="h-28 bg-sky-50 flex items-center justify-center text-4xl overflow-hidden">{% if i.photo %}<img src="{{ url_for('static', filename='uploads/' ~ i.photo) }}" alt="" class="w-full h-full object-cover">{% else %}📦{% endif %}</div>
+ <div class="p-4">
+  <div class="flex justify-between mb-1"><span class="badge b-{{ i.type }}">{{ 'Hilang' if i.type == 'lost' else 'Ditemukan' }}</span><span class="text-xs text-slate-500">{{ i.lost_date.isoformat() }}</span></div>
+  <div class="font-bold">{{ i.name }}</div>
+  <div class="text-sm text-slate-500">{{ i.location }} · {{ i.category }}</div>
+  {% if i.status == 'resolved' %}<span class="badge b-resolved mt-2">Selesai</span>{% endif %}
+ </div>
+</a>
+{% endmacro %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% from '_card.html' import card %}
+{% block content %}
+<h1 class="text-2xl font-extrabold mb-4">Cari barang</h1>
+<form method="get" class="card p-4 mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+ <input name="q" value="{{ a.get('q', '') }}" class="inp sm:col-span-2 lg:col-span-4" placeholder="Cari nama atau kata kunci">
+ <select name="type" class="inp"><option value="">Semua jenis</option><option value="lost" {{ 'selected' if a.get('type') == 'lost' }}>Hilang</option><option value="found" {{ 'selected' if a.get('type') == 'found' }}>Ditemukan</option></select>
+ <select name="category" class="inp"><option value="">Semua kategori</option>{% for c in CATS %}<option {{ 'selected' if a.get('category') == c }}>{{ c }}</option>{% endfor %}</select>
+ <select name="location" class="inp"><option value="">Semua lokasi</option>{% for c in LOCS %}<option {{ 'selected' if a.get('location') == c }}>{{ c }}</option>{% endfor %}</select>
+ <div class="flex gap-2"><button class="btn">Cari</button><a href="{{ url_for('items') }}" class="btn alt">Reset</a></div>
+</form>
+{% if p.items %}
+ <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">{% for i in p.items %}{{ card(i) }}{% endfor %}</div>
+ <div class="flex gap-2 justify-center">
+  {% if p.has_prev %}<a class="btn alt" href="{{ url_for('items', page=p.prev_num, q=a.get('q'), type=a.get('type'), category=a.get('category'), location=a.get('location')) }}">Sebelumnya</a>{% endif %}
+  {% if p.has_next %}<a class="btn alt" href="{{ url_for('items', page=p.next_num, q=a.get('q'), type=a.get('type'), category=a.get('category'), location=a.get('location')) }}">Berikutnya</a>{% endif %}
+ </div>
+{% else %}
+ <div class="card p-8 text-center text-slate-500">Tidak ada barang yang cocok. Coba ubah kata kunci atau filter.</div>
+{% endif %}
+{% endblock %}

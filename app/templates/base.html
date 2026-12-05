@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}FindIt{% endblock %} - Lost and Found Kampus</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+ body{background:#f4f6fa;color:#0f1b3d}
+ .card{background:#fff;border:1px solid #e2e7f0;border-radius:16px;box-shadow:0 1px 3px rgba(15,27,61,.06)}
+ .btn{display:inline-block;padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;background:#14285a;color:#fff;cursor:pointer;border:1px solid #14285a}
+ .btn.alt{background:#fff;color:#14285a;border-color:#e2e7f0}.btn.ok{background:#15803d;border-color:#15803d}.btn.bad{background:#b91c1c;border-color:#b91c1c}
+ .inp{width:100%;padding:9px 12px;border-radius:10px;border:1px solid #e2e7f0;background:#fff;font-size:14px}
+ label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+ .badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#e8f4fd;color:#14285a}
+ .b-lost,.b-pending{background:#ffedd5;color:#c2410c}.b-found,.b-approved,.b-resolved{background:#dcfce7;color:#15803d}.b-rejected{background:#fee2e2;color:#b91c1c}
+ .bar{height:10px;border-radius:99px;background:#0ea5e9}
+ .tbl{width:100%;font-size:14px;border-collapse:collapse}.tbl td,.tbl th{padding:8px;border-bottom:1px solid #e2e7f0;text-align:left}
+</style>
+</head>
+<body>
+<header class="bg-white border-b sticky top-0 z-10">
+ <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+  <a href="{{ url_for('home') }}" class="text-xl font-extrabold text-[#14285a] mr-3">FindIt</a>
+  <a href="{{ url_for('items') }}">Cari barang</a>
+  {% if me %}
+   {% if me.role == 'admin' %}
+    <a href="{{ url_for('admin_index') }}" class="ml-2">Admin</a><a href="{{ url_for('admin_claims') }}" class="ml-2">Klaim</a>
+   {% else %}
+    <a href="{{ url_for('dashboard') }}" class="ml-2">Dashboard</a>
+    <a href="{{ url_for('report', type_='lost') }}" class="ml-2">Lapor hilang</a>
+    <a href="{{ url_for('report', type_='found') }}" class="ml-2">Lapor temuan</a>
+    <a href="{{ url_for('notices') }}" class="ml-2">Notifikasi {% if unread %}<span class="badge b-lost">{{ unread }}</span>{% endif %}</a>
+   {% endif %}
+   <form method="post" action="{{ url_for('logout') }}" class="ml-auto flex items-center gap-2">
+    <input type="hidden" name="_csrf" value="{{ csrf }}"><span class="text-slate-500">{{ me.name }}</span><button class="btn alt">Keluar</button>
+   </form>
+  {% else %}
+   <span class="ml-auto"></span><a href="{{ url_for('register_page') }}" class="mr-2">Daftar</a><a href="{{ url_for('login') }}" class="btn">Masuk</a>
+  {% endif %}
+ </div>
+</header>
+<main class="max-w-6xl mx-auto px-4 py-6">
+ {% for cat, msg in get_flashed_messages(with_categories=true) %}
+  <div class="card p-3 mb-4 text-sm font-semibold {{ 'text-green-700' if cat == 'ok' else 'text-red-700' }}">{{ msg }}</div>
+ {% endfor %}
+ {% block content %}{% endblock %}
+</main>
+</body>
+</html>

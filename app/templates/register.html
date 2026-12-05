@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post" class="card p-6 max-w-md mx-auto grid gap-3">
+ <input type="hidden" name="_csrf" value="{{ csrf }}">
+ <h1 class="text-xl font-extrabold">Daftar akun</h1>
+ <div><label>Nama</label><input name="name" value="{{ request.form.get('name', '') }}" class="inp"></div>
+ <div><label>Email</label><input type="email" name="email" value="{{ request.form.get('email', '') }}" class="inp"></div>
+ <div><label>Kata sandi</label><input type="password" name="password" class="inp"></div>
+ <div><label>Ulangi kata sandi</label><input type="password" name="password2" class="inp"></div>
+ <button class="btn">Daftar</button>
+</form>
+{% endblock %}

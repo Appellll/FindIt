@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('items') }}" class="btn alt mb-4">Kembali</a>
+<div class="grid md:grid-cols-5 gap-5">
+ <div class="card md:col-span-3 overflow-hidden">
+  <div class="h-56 bg-sky-50 flex items-center justify-center text-6xl overflow-hidden">{% if item.photo %}<img src="{{ url_for('static', filename='uploads/' ~ item.photo) }}" alt="" class="w-full h-full object-cover">{% else %}📦{% endif %}</div>
+  <div class="p-5">
+   <div class="flex gap-2 mb-2"><span class="badge b-{{ item.type }}">{{ 'Hilang' if item.type == 'lost' else 'Ditemukan' }}</span><span class="badge">{{ item.category }}</span><span class="badge b-{{ 'resolved' if item.status == 'resolved' else 'pending' }}">{{ 'Selesai' if item.status == 'resolved' else 'Terbuka' }}</span></div>
+   <h1 class="text-2xl font-extrabold">{{ item.name }}</h1>
+   <p class="text-sm text-slate-500 mb-3">ID R-{{ item.id }}</p>
+   <p class="mb-3">{{ item.description }}</p>
+   <dl class="text-sm grid grid-cols-3 gap-2">
+    <div><dt class="text-slate-500">Lokasi</dt><dd class="font-semibold">{{ item.location }}</dd></div>
+    <div><dt class="text-slate-500">Tanggal</dt><dd class="font-semibold">{{ item.lost_date.isoformat() }}</dd></div>
+    <div><dt class="text-slate-500">Pelapor</dt><dd class="font-semibold">{{ item.user.name }}</dd></div>
+   </dl>
+   {% if mine and item.extra %}<p class="text-sm mt-3"><span class="text-slate-500">Ciri khusus (hanya Anda):</span> {{ item.extra }}</p>{% endif %}
+   <div class="mt-5 flex gap-2">
+    {% if me %}
+     {% if item.type == 'found' and item.status == 'open' and not mine and me.role != 'admin' %}
+      {% if my_claim %}<span class="badge b-{{ my_claim.status }}">Klaim {{ my_claim.status }}</span>{% else %}<a class="btn" href="{{ url_for('claim_new', item_id=item.id) }}">Ajukan klaim</a>{% endif %}
+     {% endif %}
+     {% if mine or me.role == 'admin' %}
+      <form method="post" action="{{ url_for('item_delete', item_id=item.id) }}" onsubmit="return confirm('Hapus laporan ini?')"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn bad">Hapus laporan</button></form>
+     {% endif %}
+    {% endif %}
+   </div>
+  </div>
+ </div>
+ <div class="md:col-span-2">
+  <h2 class="font-bold mb-2">Kemungkinan cocok</h2>
+  {% if mine or (me and me.role == 'admin') %}
+   {% for m in matches %}
+    <a href="{{ url_for('item_show', item_id=m['item'].id) }}" class="card p-3 mb-2 block">
+     <div class="flex justify-between"><b>{{ m['item'].name }}</b><span class="badge">{{ m['score'] }}%</span></div>
+     <div class="bar mt-2" style="width:{{ m['score'] }}%"></div>
+     <div class="text-xs text-slate-500 mt-1">{{ m['item'].location }} · {{ m['item'].lost_date.isoformat() }}</div>
+    </a>
+   {% else %}<p class="text-sm text-slate-500">Belum ada kecocokan. Kami akan memberi tahu jika ada.</p>{% endfor %}
+   <p class="text-xs text-slate-500">Skor hanya indikator kemiripan, bukan bukti kepemilikan.</p>
+  {% else %}<p class="text-sm text-slate-500">Kecocokan hanya terlihat oleh pemilik laporan dan admin.</p>{% endif %}
+ </div>
+</div>
+{% endblock %}

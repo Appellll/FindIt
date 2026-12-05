@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-extrabold mb-1">Ajukan klaim</h1><p class="text-slate-500 mb-4">{{ item.name }} · R-{{ item.id }}</p>
+<form method="post" class="card p-5 max-w-xl grid gap-4">
+ <input type="hidden" name="_csrf" value="{{ csrf }}">
+ <div><label>Ciri yang hanya pemilik tahu</label><textarea name="info" rows="4" class="inp" placeholder="Contoh: isi dompet, goresan, wallpaper">{{ request.form.get('info', '') }}</textarea>
+ <p class="text-xs text-slate-500 mt-1">Informasi ini tidak ditampilkan ke publik. Hanya admin yang bisa melihatnya.</p></div>
+ <button class="btn">Kirim klaim</button>
+</form>
+{% endblock %}

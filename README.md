@@ -1,4 +1,4 @@
-# FindIt (Python / Flask, tanpa AWS)
+# FindIt
 
 Proyek utuh, tidak perlu ditimpa ke proyek lain.
 
